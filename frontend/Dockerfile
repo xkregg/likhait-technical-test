@@ -7,6 +7,7 @@ COPY package*.json ./
 
 # Install dependencies
 RUN npm install
+RUN npm install @rollup/rollup-linux-x64-musl@4.57.1
 
 # Copy the rest of the application
 COPY . .
