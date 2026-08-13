@@ -24,6 +24,20 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
 
   const handleChange = (field: keyof ExpenseFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+    /**
+     * Display a message upon manually entering a future date 
+     */
+    if (field === "date") {
+      const today = formatDate(new Date());
+
+      if (value > today) {
+        setErrors((prev) => ({
+          ...prev,
+          date: "Expense date cannot be in the future. Please select today or an earlier date.",
+        }));
+        return;
+      }
+    }
     // Clear error for this field when user starts typing
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -47,8 +61,14 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
 
     if (!formData.date) {
       newErrors.date = "Date is required";
-    }
+    } else {
+      const today = new Date().toISOString().split("T")[0];
+      console.log(today)
 
+      if (formData.date > today) {
+        newErrors.date = "Expense date cannot be in the future. Please select today or an earlier date.";
+      }
+    }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };

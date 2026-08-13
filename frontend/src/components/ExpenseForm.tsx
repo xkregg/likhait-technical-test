@@ -38,14 +38,17 @@ export function ExpenseForm({
     gap: "0.5rem",
     marginTop: "0.5rem",
   };
-
+  
   const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
     value: category,
     label: category,
   }));
 
   return (
-    <form onSubmit={handleSubmit} style={formStyle}>
+    /**
+     * Disable default validation of browser to handle validation on expense form
+     */
+    <form onSubmit={handleSubmit} noValidate style={formStyle}>
       <TextField
         label="Amount"
         type="number"
@@ -83,6 +86,7 @@ export function ExpenseForm({
         label="Date"
         type="date"
         value={formData.date}
+        max={new Date().toISOString().split("T")[0]}
         onChange={(e) => handleChange("date", e.target.value)}
         error={errors.date}
         fullWidth
